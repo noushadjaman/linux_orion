@@ -24,11 +24,12 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Assemble showcase site
         run: |
-          mkdir -p _site/assets _site/ramim_2203115
+          mkdir -p _site/assets _site/ramim_2203115 _site/rafin_2203112
           cp index.html site-config.js _site/
           cp Linux_Orion_User_Manual.pdf _site/
           cp assets/ruet-cse-orion.jpg assets/linux-orion.png _site/assets/
           cp ramim_2203115/Personal_File_Indexer_User_Manual.pdf _site/ramim_2203115/
+          cp rafin_2203112/USER_MANUAL.pdf _site/rafin_2203112/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
