@@ -13,8 +13,7 @@ linux_orion/
 ├── orion-app.py      # Unified desktop Starting Window (GTK3) & engineering CLI/GUI tools
 ├── startpage.html    # Offline browser starting page (Firefox Homepage & Start Page)
 ├── assets/           # Canonical circular logos & wallpapers
-├── debs/             # Optional offline .deb installers (auto-installed during build)
-└── slides/           # Interactive keynote showcase
+└── debs/             # Optional offline .deb installers (auto-installed during build)
 ```
 
 ---
