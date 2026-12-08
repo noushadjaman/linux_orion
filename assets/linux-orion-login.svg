@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160">
+  <defs>
+    <clipPath id="badgeClip">
+      <circle cx="80" cy="80" r="64"/>
+    </clipPath>
+    <radialGradient id="bg" cx="46%" cy="40%" r="62%">
+      <stop offset="0%" stop-color="#132957"/>
+      <stop offset="55%" stop-color="#081229"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#a5b4fc"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#badgeClip)">
+    <circle cx="80" cy="80" r="64" fill="url(#bg)"/>
+    <g transform="translate(80 80) scale(0.25) translate(-256 -256)">
+      <g transform="rotate(-28 256 256)">
+        <ellipse cx="256" cy="256" rx="194" ry="86" fill="none" stroke="#38bdf8" stroke-width="11" stroke-opacity="0.9"/>
+        <circle cx="62" cy="256" r="10" fill="#e0f2fe"/>
+      </g>
+      <g transform="rotate(32 256 256)">
+        <ellipse cx="256" cy="256" rx="176" ry="74" fill="none" stroke="#fb923c" stroke-width="8" stroke-opacity="0.85"/>
+        <circle cx="432" cy="256" r="9" fill="#fed7aa"/>
+      </g>
+      <g stroke="#7dd3fc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.8">
+        <polyline points="196,158 228,254 256,246 284,238 318,166"/>
+        <line x1="228" y1="254" x2="204" y2="352"/>
+        <line x1="284" y1="238" x2="314" y2="342"/>
+      </g>
+      <circle cx="196" cy="158" r="12" fill="#fb923c"/>
+      <circle cx="318" cy="166" r="10" fill="#ffffff"/>
+      <circle cx="228" cy="254" r="9" fill="#ffffff"/>
+      <circle cx="256" cy="246" r="12" fill="#38bdf8"/>
+      <circle cx="284" cy="238" r="9" fill="#ffffff"/>
+      <circle cx="204" cy="352" r="9" fill="#e0f2fe"/>
+      <circle cx="314" cy="342" r="11" fill="#ffffff"/>
+    </g>
+  </g>
+  <circle cx="80" cy="80" r="63" fill="none" stroke="url(#ring)" stroke-width="4.5"/>
+
+  <text x="168" y="78" font-family="DejaVu Sans, Liberation Sans, Ubuntu, sans-serif" font-size="44" font-weight="800" letter-spacing="4" fill="url(#titleGrad)">LINUX ORION</text>
+  <text x="170" y="114" font-family="DejaVu Sans, Liberation Sans, Ubuntu, sans-serif" font-size="16" font-weight="600" letter-spacing="3" fill="#cbd5e1">RUET CSE ENGINEERING EDITION</text>
+</svg>

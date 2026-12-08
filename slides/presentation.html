@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux Orion — Presentation Deck</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/linux-orion.svg">
+  <link rel="icon" type="image/png" href="../assets/linux-orion.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #070b13;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    h1 {
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-size: 1.2rem;
+      color: #94a3b8;
+    }
+    .slide-wrapper {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 60px;
+      box-shadow: 0 20px 40px -15px rgba(0,0,0,0.7);
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #334155;
+    }
+    .slide-tag {
+      background: #0284c7;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .slide-image {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      display: block;
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      color: #38bdf8;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .keycap {
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-bottom: 3px solid #334155;
+      color: #38bdf8;
+      font-family: monospace;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-right: 4px;
+    }
+    .code-badge {
+      background: #022c22;
+      border: 1px solid #059669;
+      color: #34d399;
+      font-family: monospace;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="../assets/linux-orion.png" alt="Linux Orion Circular Logo" style="width: 84px; height: 84px; border-radius: 50%; margin-bottom: 14px; box-shadow: 0 0 28px rgba(56, 189, 248, 0.35);">
+      <h1>Linux Orion — Engineering Edition</h1>
+      <p class="subtitle">RUET CSE Special Remaster • Presentation Deck</p>
+    </header>
+
+    <!-- Slide 1 -->
+    <div class="slide-wrapper">
+      <div class="slide-header">
+        <h2>Slide 1: Pre-Installed Engineering Software Suite</h2>
+        <span class="slide-tag">Software Architecture</span>
+      </div>
+      <img src="slide1_software_suite.jpg" alt="Slide 1: Pre-Installed Software" class="slide-image">
+      <div class="grid">
+        <div class="card">
+          <h3>Visual Studio Code</h3>
+          <p>Pre-configured with C/C++, Python, Cortex-Debug for ARM microcontrollers, and PlatformIO embedded extension suite.</p>
+        </div>
+        <div class="card">
+          <h3>EMU8086 & Assembly</h3>
+          <p>Windows 8086 emulator & disassembler via seamless Wine/DOSBox layer, plus native NASM and YASM compilers.</p>
+        </div>
+        <div class="card">
+          <h3>STM32 & ARM Embedded</h3>
+          <p>Standard GCC ARM toolchain, GDB Multiarch, ST-Link tools, OpenOCD, DFU-util, and non-root hardware udev rules.</p>
+        </div>
+        <div class="card">
+          <h3>Keil uVision 5</h3>
+          <p>Embedded IDE for ARM Cortex-M and 8051 with automated Wine prefix runner and desktop shortcut.</p>
+        </div>
+        <div class="card">
+          <h3>Logisim Evolution</h3>
+          <p>Modern digital logic simulator for combinational/sequential logic, subcircuits, and VHDL/Verilog synthesis.</p>
+        </div>
+        <div class="card">
+          <h3>KiCad 8 PCB Designer</h3>
+          <p>Full suite for electrical schematic capture, spice simulation, and multi-layer printed circuit board layout.</p>
+        </div>
+        <div class="card">
+          <h3>GNU Octave</h3>
+          <p>High-level language for numerical computations and linear algebra, offering drop-in MATLAB compatibility.</p>
+        </div>
+        <div class="card">
+          <h3>Qalculate! GTK</h3>
+          <p>Multi-radix scientific calculator supporting Dec/Hex/Bin/Oct, unit conversions, matrix math, and resistor codes.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide-wrapper">
+      <div class="slide-header">
+        <h2>Slide 2: Shortcuts & Engineering Productivity</h2>
+        <span class="slide-tag">Hotkeys & Terminal Commands</span>
+      </div>
+      <img src="slide2_shortcuts_commands.jpg" alt="Slide 2: Shortcuts & Commands" class="slide-image">
+      <div class="grid">
+        <div class="card">
+          <h3><span class="keycap">Ctrl</span><span class="keycap">Alt</span><span class="keycap">V</span> Launch VS Code</h3>
+          <p>Instant workspace launcher configured in global GNOME keybindings.</p>
+        </div>
+        <div class="card">
+          <h3><span class="keycap">Ctrl</span><span class="keycap">Alt</span><span class="keycap">F</span> Flight Mode Toggle</h3>
+          <p>Instantly shuts down or enables all RF radios (Wi-Fi, Bluetooth) with visual notification.</p>
+        </div>
+        <div class="card">
+          <h3><span class="keycap">Ctrl</span><span class="keycap">Alt</span><span class="keycap">T</span> Orion Terminal HUD</h3>
+          <p>Drop-down style fast terminal launcher for instant CLI work.</p>
+        </div>
+        <div class="card">
+          <h3><span class="keycap">Ctrl</span><span class="keycap">Alt</span><span class="keycap">D</span> Exam / Study Focus</h3>
+          <p>Silences desktop popups, banners, and notifications during exams and focused coding.</p>
+        </div>
+        <div class="card">
+          <h3><span class="keycap">Ctrl</span><span class="keycap">Alt</span><span class="keycap">C</span> Engineering Calc</h3>
+          <p>Instant launch of Qalculate GTK for fast bitwise logic and circuit equations.</p>
+        </div>
+        <div class="card">
+          <h3><span class="code-badge">crun &lt;file.c&gt;</span></h3>
+          <p>Single command build and execute: <code>gcc -Wall -Wextra -O2 file.c -lm && ./file</code>.</p>
+        </div>
+        <div class="card">
+          <h3><span class="code-badge">cpprun &lt;file.cpp&gt;</span></h3>
+          <p>Single command build and execute with modern C++20 standard: <code>g++ -std=c++20</code>.</p>
+        </div>
+        <div class="card">
+          <h3><span class="code-badge">orion-pinout</span></h3>
+          <p>Instant ASCII pinout diagrams in terminal for STM32 Blue Pill, Arduino Uno, ESP32, and RP2040 Pico.</p>
+        </div>
+        <div class="card">
+          <h3><span class="code-badge">serial-monitor</span></h3>
+          <p>Fast serial debugger (115200 baud) for UART communication with microcontrollers.</p>
+        </div>
+        <div class="card">
+          <h3><span class="code-badge">stm32-flash</span></h3>
+          <p>One-command flashing of binary firmware to STM32 target boards via ST-Link.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

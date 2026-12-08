@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="circleClip">
+      <circle cx="256" cy="256" r="244"/>
+    </clipPath>
+
+    <radialGradient id="spaceBg" cx="46%" cy="40%" r="62%">
+      <stop offset="0%" stop-color="#132957"/>
+      <stop offset="52%" stop-color="#081229"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </radialGradient>
+
+    <radialGradient id="nebulaGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="amberStar" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="40%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="cyanStar" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+
+    <linearGradient id="orbitCyan" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.25"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <linearGradient id="orbitAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Circular Badge Base -->
+  <g clip-path="url(#circleClip)">
+    <circle cx="256" cy="256" r="244" fill="url(#spaceBg)"/>
+    <circle cx="256" cy="256" r="210" fill="url(#nebulaGlow)"/>
+
+    <!-- Subtle Polar HUD Ticks -->
+    <circle cx="256" cy="256" r="214" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.22" stroke-dasharray="6 14"/>
+    <circle cx="256" cy="256" r="186" fill="none" stroke="#818cf8" stroke-width="1.5" stroke-opacity="0.24"/>
+
+    <!-- Background Micro Stars -->
+    <g fill="#e0f2fe" opacity="0.55">
+      <circle cx="118" cy="142" r="2.2"/>
+      <circle cx="384" cy="132" r="2"/>
+      <circle cx="102" cy="296" r="1.8"/>
+      <circle cx="404" cy="316" r="2.2"/>
+      <circle cx="168" cy="402" r="1.8"/>
+      <circle cx="348" cy="392" r="2"/>
+      <circle cx="256" cy="84" r="2.2"/>
+    </g>
+
+    <!-- Tilted Orbital Rings (Orion Emblem) -->
+    <g transform="rotate(-28 256 256)">
+      <ellipse cx="256" cy="256" rx="194" ry="86" fill="none" stroke="url(#orbitCyan)" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="62" cy="256" r="9.5" fill="#e0f2fe"/>
+      <circle cx="62" cy="256" r="18" fill="url(#cyanStar)"/>
+      <circle cx="450" cy="256" r="8" fill="#38bdf8"/>
+    </g>
+
+    <g transform="rotate(32 256 256)">
+      <ellipse cx="256" cy="256" rx="176" ry="74" fill="none" stroke="url(#orbitAmber)" stroke-width="6.5" stroke-linecap="round"/>
+      <circle cx="432" cy="256" r="8.5" fill="#fed7aa"/>
+      <circle cx="432" cy="256" r="17" fill="url(#amberStar)"/>
+    </g>
+
+    <!-- Orion Constellation Lines -->
+    <g stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72" fill="none">
+      <!-- Shoulders to Belt -->
+      <polyline points="196,158 228,254 256,246 284,238 318,166"/>
+      <!-- Upper Shoulder Bridge -->
+      <line x1="196" y1="158" x2="318" y2="166" stroke-opacity="0.45"/>
+      <!-- Belt to Feet -->
+      <line x1="228" y1="254" x2="204" y2="352"/>
+      <line x1="284" y1="238" x2="314" y2="342"/>
+      <!-- Lower Base -->
+      <line x1="204" y1="352" x2="314" y2="342" stroke-opacity="0.45"/>
+      <!-- Orion Raised Arm / Crest -->
+      <polyline points="196,158 176,120 202,98" stroke-opacity="0.55"/>
+    </g>
+
+    <!-- Orion Constellation Stars -->
+    <!-- Betelgeuse (Warm Orange-Gold Shoulder) -->
+    <circle cx="196" cy="158" r="24" fill="url(#amberStar)"/>
+    <circle cx="196" cy="158" r="9.5" fill="#fff7ed"/>
+
+    <!-- Bellatrix (Cyan Shoulder) -->
+    <circle cx="318" cy="166" r="20" fill="url(#cyanStar)"/>
+    <circle cx="318" cy="166" r="8" fill="#ffffff"/>
+
+    <!-- Orion's 3-Star Belt (Alnitak, Alnilam, Mintaka) -->
+    <circle cx="228" cy="254" r="19" fill="url(#cyanStar)"/>
+    <circle cx="228" cy="254" r="7.5" fill="#ffffff"/>
+
+    <circle cx="256" cy="246" r="26" fill="url(#cyanStar)"/>
+    <circle cx="256" cy="246" r="10" fill="#ffffff"/>
+
+    <circle cx="284" cy="238" r="19" fill="url(#cyanStar)"/>
+    <circle cx="284" cy="238" r="7.5" fill="#ffffff"/>
+
+    <!-- Saiph & Rigel (Feet) -->
+    <circle cx="204" cy="352" r="18" fill="url(#cyanStar)"/>
+    <circle cx="204" cy="352" r="7" fill="#e0f2fe"/>
+
+    <circle cx="314" cy="342" r="22" fill="url(#cyanStar)"/>
+    <circle cx="314" cy="342" r="8.5" fill="#ffffff"/>
+
+    <!-- Crest Star -->
+    <circle cx="202" cy="98" r="11" fill="url(#cyanStar)"/>
+    <circle cx="202" cy="98" r="4.5" fill="#e0f2fe"/>
+  </g>
+
+  <!-- Crisp Outer Circular Ring Border -->
+  <circle cx="256" cy="256" r="240" fill="none" stroke="url(#ringGrad)" stroke-width="10"/>
+  <circle cx="256" cy="256" r="231" fill="none" stroke="#e0f2fe" stroke-width="1.5" stroke-opacity="0.32"/>
+</svg>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux Orion — Starting Page</title>
+  <link rel="icon" type="image/svg+xml" href="file:///usr/share/pixmaps/linux-orion.svg">
+  <link rel="icon" type="image/png" href="file:///usr/share/pixmaps/linux-orion.png">
+  <style>
+    :root {
+      --bg: #030712;
+      --surface: rgba(15, 23, 42, 0.78);
+      --border: rgba(56, 189, 248, 0.28);
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --amber: #fb923c;
+      --green: #34d399;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 80% 80%, rgba(129, 140, 248, 0.14), transparent 45%),
+        linear-gradient(rgba(3, 7, 18, 0.88), rgba(3, 7, 18, 0.94)),
+        url('file:///usr/share/backgrounds/linux-orion/orion-engineering.jpg') center/cover fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 36px;
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .logo-wrap {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      padding: 5px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.32), transparent 72%);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+      object-fit: cover;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #f8fafc 0%, #38bdf8 55%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .search-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      backdrop-filter: blur(16px);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .search-box button {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px;
+      padding: 18px 20px;
+      backdrop-filter: blur(16px);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+    }
+
+    .card-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .cli-strip {
+      background: rgba(8, 15, 33, 0.85);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      color: var(--green);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 680px) {
+      .hero { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="logo-wrap">
+        <img src="file:///usr/share/pixmaps/linux-orion.png" alt="Linux Orion Circular Logo">
+      </div>
+      <div>
+        <span class="pill">My Orion • Linux Orion 1.0</span>
+        <h1>LINUX ORION</h1>
+        <p class="meta">
+          RUET CSE Engineering Edition &bull; Developed by Md Nushad Jaman Raj (2203068)<br>
+          Pre-configured Ubuntu 24.04 LTS engineering workstation with zero-friction hardware &amp; lab workflows.
+        </p>
+      </div>
+    </section>
+
+    <form class="search-box" action="https://duckduckgo.com/" method="get">
+      <input type="text" name="q" placeholder="Search documentation, datasheets, or the web..." autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+
+    <section class="grid">
+      <a class="card" href="https://docs.python.org/3/">
+        <div class="card-kicker">Ctrl+Alt+V • IDE</div>
+        <h2>VS Code &amp; C/C++/Python</h2>
+        <p>GCC, G++, Clang, GDB, Valgrind, Python 3, NumPy, SciPy &amp; Matplotlib ready.</p>
+      </a>
+      <a class="card" href="https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html">
+        <div class="card-kicker">ARM • Embedded</div>
+        <h2>STM32 &amp; Keil Toolchain</h2>
+        <p>gcc-arm-none-eabi, OpenOCD, ST-Link udev rules, Picocom &amp; Keil uVision 5.</p>
+      </a>
+      <a class="card" href="https://docs.kicad.org/">
+        <div class="card-kicker">Ctrl+Alt+L / K • EDA</div>
+        <h2>Logisim &amp; KiCad 8</h2>
+        <p>Digital logic gates, VHDL synthesis, schematic capture &amp; multi-layer PCB layout.</p>
+      </a>
+      <a class="card" href="https://www.ruet.ac.bd/">
+        <div class="card-kicker">Ctrl+Alt+F / D • Lab</div>
+        <h2>RUET CSE Lab Suite</h2>
+        <p>Passcode-locked Lab Flight Mode, Exam Focus DND &amp; EMU8086 Assembly.</p>
+      </a>
+    </section>
+
+    <section class="cli-strip">
+      <span>crun &lt;file.c&gt;</span>
+      <span>cpprun &lt;file.cpp&gt;</span>
+      <span>pyrun &lt;script.py&gt;</span>
+      <span>serial-monitor</span>
+      <span>stm32-flash &lt;fw.bin&gt;</span>
+      <span>orion-pinout</span>
+    </section>
+  </main>
+</body>
+</html>

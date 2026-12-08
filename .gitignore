@@ -1,0 +1,9 @@
+# Build artifacts and caches
+downloads/
+output/
+work/
+*.iso
+*.iso.sha256
+*.part
+__pycache__/
+*.pyc
