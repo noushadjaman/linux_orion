@@ -11,7 +11,7 @@ linux_orion/
 ├── build.sh          # Host/WSL2 ISO build orchestrator & configuration
 ├── customize.sh      # Chroot provisioner: APT packages, netlock security, branding & configs
 ├── orion-app.py      # Unified desktop Starting Window (GTK3) & engineering CLI/GUI tools
-├── startpage.html    # Offline browser starting page (Firefox Homepage & Start Page)
+├── startpage.html    # Offline browser starting page (Chrome & Firefox Start Page)
 ├── assets/           # Canonical circular logos & wallpapers
 └── debs/             # Optional offline .deb installers (auto-installed during build)
 ```
@@ -46,7 +46,7 @@ sudo MYOS_VERSION="1.1" SQUASHFS_COMP="xz" LAB_PASSCODE="my-lab-pass" ./build.sh
 
 ## Lab Flight Mode & Pre-Installed Suite
 
-- **Pre-Installed Engineering Tools**: VS Code (`code`), Logisim Evolution, KiCad, EMU8086 / Keil uVision 5 (Wine + DOSBox), `gcc`/`g++`/`gdb`/`valgrind`, `nasm`/`yasm`, STM32 ARM (`gcc-arm-none-eabi`, `openocd`, `stlink-tools`, `49-stlink.rules`), `pulseview`/`sigrok-cli`, GNU Octave, `qalculate-gtk`/`qalc`, and Python scientific libraries.
+- **Pre-Installed Engineering Tools**: Google Chrome (`google-chrome-stable`), Document Viewer PDF reader (`evince`), VS Code (`code`), Logisim Evolution, KiCad, EMU8086 / Keil uVision 5 (Wine + DOSBox), `gcc`/`g++`/`gdb`/`valgrind`, `nasm`/`yasm`, STM32 ARM (`gcc-arm-none-eabi`, `openocd`, `stlink-tools`, `49-stlink.rules`), `pulseview`/`sigrok-cli`, GNU Octave, `qalculate-gtk`/`qalc`, and Python scientific libraries.
 - **Passcode-Locked Lab Flight Mode**:
   - Click **Lab Flight Mode** on the Ubuntu Dock or inside the **Linux Orion** starting window (or press `Ctrl+Alt+F`) to lock Wi-Fi, Bluetooth, and non-loopback network traffic (`rfkill` + `nmcli` + Polkit + `nftables`).
   - Clicking it again opens a GTK3 **Supervisor Unlock** dialog; default passcode is **`orion-lab-2026`** (hashed into `/etc/orion-lab/passcode.hash`).

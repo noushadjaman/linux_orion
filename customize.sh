@@ -36,13 +36,21 @@ setup_packages() {
   apt-get update
   apt-get install -y --no-install-recommends curl ca-certificates gnupg
 
-  install -d -m 0755 /etc/apt/keyrings
+  install -d -m 0755 /etc/apt/keyrings /etc/default
   if [ ! -f /etc/apt/keyrings/packages.microsoft.gpg ]; then
     curl -fsSL --retry 3 https://packages.microsoft.com/keys/microsoft.asc \
       | gpg --dearmor -o /etc/apt/keyrings/packages.microsoft.gpg
   fi
   echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" \
     > /etc/apt/sources.list.d/vscode.list
+
+  if [ ! -f /etc/apt/keyrings/google-chrome.gpg ]; then
+    curl -fsSL --retry 3 https://dl.google.com/linux/linux_signing_key.pub \
+      | gpg --dearmor -o /etc/apt/keyrings/google-chrome.gpg
+  fi
+  echo 'repo_add_once="false"' > /etc/default/google-chrome
+  echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google-chrome.gpg] https://dl.google.com/linux/chrome/deb/ stable main" \
+    > /etc/apt/sources.list.d/google-chrome.list
 
   apt-get update
 
@@ -53,7 +61,7 @@ setup_packages() {
   local to_install=(
     # Core CLI & Desktop Runtime
     curl wget git vim nano htop btop neofetch tree jq tmux zsh unzip p7zip-full
-    ca-certificates software-properties-common zenity libglib2.0-bin
+    ca-certificates software-properties-common zenity libglib2.0-bin dconf-cli evince
     python3-gi gir1.2-gtk-3.0 gir1.2-gdkpixbuf-2.0
     # Networking & Lab Firewall
     net-tools dnsutils iputils-ping rfkill nftables network-manager wireshark tshark
@@ -92,6 +100,21 @@ setup_packages() {
     exit 1
   }
 
+  # Guarantee Google Chrome is installed (APT primary, direct Google .deb fallback)
+  if ! command -v google-chrome >/dev/null 2>&1 && ! command -v google-chrome-stable >/dev/null 2>&1; then
+    if ! apt-get install -y google-chrome-stable; then
+      echo "==> [1/4] APT install of Google Chrome failed; downloading official Google .deb..."
+      curl -fsSL --retry 3 -o /tmp/google-chrome.deb \
+        "https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb"
+      dpkg -i /tmp/google-chrome.deb || apt-get install -fy
+      rm -f /tmp/google-chrome.deb
+    fi
+  fi
+  if ! command -v google-chrome >/dev/null 2>&1 && ! command -v google-chrome-stable >/dev/null 2>&1; then
+    echo "ERROR: Google Chrome failed to install. Place google-chrome*.deb in debs/ or check network." >&2
+    exit 1
+  fi
+
   # Guarantee Logisim Evolution is installed (GitHub latest .deb, fallback to v5.1.0)
   if [ ! -x /usr/bin/logisim-evolution ] && [ ! -x /opt/logisim-evolution/bin/logisim-evolution ]; then
     local logisim_url
@@ -116,7 +139,7 @@ except Exception:
 
   # Verify all required applications & engineering tools are present
   local missing=()
-  for req_cmd in code kicad qalculate-gtk qalc octave arm-none-eabi-gcc st-flash openocd wine dosbox nasm python3 nft; do
+  for req_cmd in code evince kicad qalculate-gtk qalc octave arm-none-eabi-gcc st-flash openocd wine dosbox nasm python3 nft; do
     command -v "$req_cmd" >/dev/null 2>&1 || missing+=("$req_cmd")
   done
   if [ ! -x /usr/bin/logisim-evolution ] && [ ! -x /opt/logisim-evolution/bin/logisim-evolution ]; then
@@ -156,6 +179,26 @@ install_orion_runtime() {
 }'
   emit_file 0644 /etc/firefox/policies/policies.json <<< "$ff_policy"
   emit_file 0644 /usr/lib/firefox/distribution/policies.json <<< "$ff_policy"
+
+  emit_file 0644 /etc/opt/chrome/policies/recommended/orion.json << 'EOF'
+{
+  "HomepageLocation": "file:///usr/share/linux-orion/startpage/index.html",
+  "HomepageIsNewTabPage": false,
+  "ShowHomeButton": true,
+  "RestoreOnStartup": 4,
+  "RestoreOnStartupURLs": [
+    "file:///usr/share/linux-orion/startpage/index.html"
+  ]
+}
+EOF
+
+  emit_file 0644 /etc/xdg/mimeapps.list << 'EOF'
+[Default Applications]
+application/pdf=org.gnome.Evince.desktop;
+application/x-bzpdf=org.gnome.Evince.desktop;
+application/x-gzpdf=org.gnome.Evince.desktop;
+application/x-xzpdf=org.gnome.Evince.desktop;
+EOF
 
   emit_file 0644 /etc/motd << 'EOF'
 
@@ -611,48 +654,63 @@ logo='/usr/share/pixmaps/linux-orion-login.png'
 show-desktop=['<Primary><Super>d', '<Super>d']
 
 [org.gnome.shell]
-favorite-apps=['orion-welcome.desktop', 'orion-flightmode.desktop', 'code.desktop', 'org.gnome.Terminal.desktop', 'org.gnome.Nautilus.desktop', 'firefox_firefox.desktop', 'logisim-evolution.desktop', 'org.kicad.kicad.desktop']
+favorite-apps=['orion-welcome.desktop', 'orion-flightmode.desktop', 'code.desktop', 'org.gnome.Terminal.desktop', 'org.gnome.Nautilus.desktop', 'google-chrome.desktop', 'firefox_firefox.desktop', 'logisim-evolution.desktop', 'org.kicad.kicad.desktop']
 
 [org.gnome.shell:ubuntu]
-favorite-apps=['orion-welcome.desktop', 'orion-flightmode.desktop', 'code.desktop', 'org.gnome.Terminal.desktop', 'org.gnome.Nautilus.desktop', 'firefox_firefox.desktop', 'logisim-evolution.desktop', 'org.kicad.kicad.desktop']
+favorite-apps=['orion-welcome.desktop', 'orion-flightmode.desktop', 'code.desktop', 'org.gnome.Terminal.desktop', 'org.gnome.Nautilus.desktop', 'google-chrome.desktop', 'firefox_firefox.desktop', 'logisim-evolution.desktop', 'org.kicad.kicad.desktop']
+EOF
 
-[org.gnome.settings-daemon.plugins.media-keys]
+  # Relocatable custom keybinding schemas are ignored by glib-compile-schemas inside
+  # .gschema.override; configure them via the system dconf database instead.
+  install -d -m 0755 /etc/dconf/profile /etc/dconf/db/local.d
+  if [ ! -f /etc/dconf/profile/user ]; then
+    emit_file 0644 /etc/dconf/profile/user << 'EOF'
+user-db:user
+system-db:local
+EOF
+  else
+    grep -q '^user-db:user$' /etc/dconf/profile/user || echo 'user-db:user' >> /etc/dconf/profile/user
+    grep -q '^system-db:local$' /etc/dconf/profile/user || echo 'system-db:local' >> /etc/dconf/profile/user
+  fi
+
+  emit_file 0644 /etc/dconf/db/local.d/00-orion-keybindings << 'EOF'
+[org/gnome/settings-daemon/plugins/media-keys]
 custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/']
 
-[org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/]
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0]
 name='VS Code'
 command='code'
-binding='<Primary><Alt>v'
+binding='<Control><Alt>v'
 
-[org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/]
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1]
 name='Lab Flight Mode Lock'
 command='/usr/local/bin/orion-flightmode-toggle'
-binding='<Primary><Alt>f'
+binding='<Control><Alt>f'
 
-[org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/]
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2]
 name='Orion Terminal'
 command='gnome-terminal'
-binding='<Primary><Alt>t'
+binding='<Control><Alt>t'
 
-[org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/]
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3]
 name='Engineering Calculator'
 command='qalculate-gtk'
-binding='<Primary><Alt>c'
+binding='<Control><Alt>c'
 
-[org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/]
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4]
 name='Exam Focus / Do Not Disturb'
 command='/usr/local/bin/orion-focus-toggle'
-binding='<Primary><Alt>d'
+binding='<Control><Alt>d'
 
-[org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5/]
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom5]
 name='Logisim Evolution'
 command='/usr/local/bin/logisim-evolution'
-binding='<Primary><Alt>l'
+binding='<Control><Alt>l'
 
-[org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6/]
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom6]
 name='KiCad PCB Design'
 command='kicad'
-binding='<Primary><Alt>k'
+binding='<Control><Alt>k'
 EOF
 
   emit_file 0644 /etc/gdm3/greeter.dconf-defaults << EOF

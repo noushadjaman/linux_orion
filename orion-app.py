@@ -432,6 +432,40 @@ def cmd_welcome(args):
         with open(cfg_path, "w", encoding="utf-8") as fh:
             json.dump(cfg, fh, indent=2)
 
+    def ensure_gnome_shortcuts():
+        if not shutil.which("gsettings"):
+            return
+        base = "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings"
+        flight_schema = f"org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:{base}/custom1/"
+        probe = subprocess.run(
+            ["gsettings", "get", flight_schema, "binding"],
+            capture_output=True,
+            text=True,
+        )
+        if probe.returncode != 0 or probe.stdout.strip() not in ("", "''", "@as []"):
+            return
+        shortcuts = [
+            ("custom0", "VS Code", "code", "<Control><Alt>v"),
+            ("custom1", "Lab Flight Mode Lock", "/usr/local/bin/orion-flightmode-toggle", "<Control><Alt>f"),
+            ("custom2", "Orion Terminal", "gnome-terminal", "<Control><Alt>t"),
+            ("custom3", "Engineering Calculator", "qalculate-gtk", "<Control><Alt>c"),
+            ("custom4", "Exam Focus / Do Not Disturb", "/usr/local/bin/orion-focus-toggle", "<Control><Alt>d"),
+            ("custom5", "Logisim Evolution", "/usr/local/bin/logisim-evolution", "<Control><Alt>l"),
+            ("custom6", "KiCad PCB Design", "kicad", "<Control><Alt>k"),
+        ]
+        paths = [f"{base}/{slot}/" for slot, _, _, _ in shortcuts]
+        subprocess.run(
+            ["gsettings", "set", "org.gnome.settings-daemon.plugins.media-keys", "custom-keybindings", str(paths)],
+            check=False,
+        )
+        for slot, name, command, binding in shortcuts:
+            schema = f"org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:{base}/{slot}/"
+            subprocess.run(["gsettings", "set", schema, "name", name], check=False)
+            subprocess.run(["gsettings", "set", schema, "command", command], check=False)
+            subprocess.run(["gsettings", "set", schema, "binding", binding], check=False)
+
+    ensure_gnome_shortcuts()
+
     if "--autostart" in args and not load_cfg().get("show_on_startup", True):
         return 0
 
@@ -608,6 +642,8 @@ def cmd_welcome(args):
                 ("Keil uVision 5", "ARM & 8051 embedded IDE via Wine", "App Menu", lambda: launch_detached(["/usr/local/bin/keil-uvision5"])),
                 ("Engineering Calculator", "Qalculate! radix, hex & unit solver", "Ctrl+Alt+C", lambda: launch_detached(["qalculate-gtk"])),
                 ("STM32 / ESP32 Pinout", "Instant ASCII pinout & wiring sheet", "CLI Tool", lambda: open_terminal("orion-pinout stm32")),
+                ("Google Chrome", "Web browser with Orion Engineering Start Page", "Dock", lambda: launch_detached(["google-chrome"])),
+                ("PDF Document Viewer", "Evince fast PDF reader for manuals & datasheets", "App Menu", lambda: launch_detached(["evince"])),
             ]
             for idx, (title, desc, key, fn) in enumerate(apps):
                 btn = Gtk.Button()
