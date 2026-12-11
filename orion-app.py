@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-orion-app.py - Unified Linux Orion Desktop Starting Window & Engineering Utilities
+orion-app.py - Unified RUET ORION Desktop Starting Window & Engineering Utilities
 
 Installed at /usr/local/bin/orion with symlinks for:
   orion-welcome, emu8086, keil-uvision5, logisim-evolution,
@@ -164,9 +164,9 @@ def cmd_emu8086(args):
 
     zenity_dialog(
         "info",
-        "Linux Orion - EMU8086 Setup",
+        "RUET ORION - EMU8086 Setup",
         "EMU8086 is a Windows 8086 emulator.\n\n"
-        "Wine and DOSBox are pre-installed in Linux Orion.\n"
+        "Wine and DOSBox are pre-installed in RUET ORION.\n"
         "Place emu8086.exe in ~/.wine-emu8086/drive_c/emu8086/ or open it with Wine.\n\n"
         "Starting DOSBox 8086 Assembly Environment now...",
         460,
@@ -196,7 +196,7 @@ def cmd_keil(args):
 
     zenity_dialog(
         "info",
-        "Linux Orion - Keil uVision 5 Setup",
+        "RUET ORION - Keil uVision 5 Setup",
         "Keil uVision 5 was not found.\n\n"
         "To install Keil under Wine:\n"
         "  WINEPREFIX=~/.wine-keil wine /path/to/mdk5xx.exe\n\n"
@@ -227,7 +227,7 @@ def cmd_pinout(args):
     if key in PINOUTS:
         print(PINOUTS[key])
         return 0
-    print("Linux Orion Pinout Reference Utility")
+    print("RUET ORION Pinout Reference Utility")
     print("Usage: orion-pinout <board>\n")
     print("Available boards:")
     print("  stm32     - STM32F103 Blue Pill ARM Cortex-M3")
@@ -257,7 +257,7 @@ def prompt_passcode_gui(error_msg=None):
         gi.require_version("Gtk", "3.0")
         from gi.repository import Gtk
 
-        dialog = Gtk.Dialog(title="Linux Orion — Supervisor Unlock", modal=True)
+        dialog = Gtk.Dialog(title="RUET ORION — Supervisor Unlock", modal=True)
         dialog.set_default_size(410, -1)
         dialog.set_position(Gtk.WindowPosition.CENTER)
         dialog.set_keep_above(True)
@@ -305,7 +305,7 @@ def prompt_passcode_gui(error_msg=None):
     except Exception:
         if shutil.which("zenity"):
             res = subprocess.run(
-                ["zenity", "--password", "--title=Linux Orion — Supervisor Unlock"],
+                ["zenity", "--password", "--title=RUET ORION — Supervisor Unlock"],
                 capture_output=True, text=True, check=False,
             )
             return res.stdout.rstrip("\r\n") if res.returncode == 0 else None
@@ -353,7 +353,7 @@ def cmd_flightmode(args):
     quiet = "--quiet" in args
     status, err = get_netlock_status()
     if status in ("missing", "error"):
-        show_gui_message("error", "Linux Orion — Lab Flight Mode", f"Unable to access {NETLOCK_BIN}.\n{err}")
+        show_gui_message("error", "RUET ORION — Lab Flight Mode", f"Unable to access {NETLOCK_BIN}.\n{err}")
         return 1
 
     def run_netlock(subcmd, stdin_text=None):
@@ -363,7 +363,7 @@ def cmd_flightmode(args):
     if status == "unlocked":
         res = run_netlock("lock")
         if res.returncode != 0:
-            show_gui_message("error", "Linux Orion — Lab Flight Mode", (res.stderr or "Failed to lock Flight Mode.").strip())
+            show_gui_message("error", "RUET ORION — Lab Flight Mode", (res.stderr or "Failed to lock Flight Mode.").strip())
             return 1
         notify("network-offline", "Lab Flight Mode LOCKED", "Internet and wireless radios disabled. Supervisor passcode required to unlock.")
         if has_gui() and not quiet:
@@ -470,7 +470,7 @@ def cmd_welcome(args):
         return 0
 
     def read_os_info():
-        pretty = "Linux Orion 1.0 (RUET CSE Engineering Edition)"
+        pretty = "RUET ORION 1.0 (RUET CSE Engineering Edition)"
         try:
             with open("/etc/os-release", "r", encoding="utf-8") as fh:
                 for line in fh:
@@ -504,7 +504,7 @@ def cmd_welcome(args):
 
     class WelcomeWindow(Gtk.ApplicationWindow):
         def __init__(self, app):
-            super().__init__(application=app, title="Linux Orion — Starting Page")
+            super().__init__(application=app, title="RUET ORION — Starting Page")
             self.set_wmclass("orion-welcome", "orion-welcome")
             self.set_default_size(940, 650)
             self.set_position(Gtk.WindowPosition.CENTER)
@@ -615,16 +615,16 @@ def cmd_welcome(args):
             col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
             col.set_valign(Gtk.Align.CENTER)
             badge_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-            badge = Gtk.Label(label="MY ORION  •  RUET CSE EDITION")
+            badge = Gtk.Label(label="RUET ORION  •  RUET CSE EDITION")
             badge.get_style_context().add_class("orion-badge")
             badge_row.pack_start(badge, False, False, 0)
             col.pack_start(badge_row, False, False, 0)
-            col.pack_start(self._label("Welcome to Linux Orion", "orion-title"), False, False, 0)
+            col.pack_start(self._label("Welcome to RUET ORION", "orion-title"), False, False, 0)
             col.pack_start(self._label("Developed by Md Nushad Jaman Raj (2203068) — Dept. of CSE, RUET", "orion-subtitle"), False, False, 0)
             col.pack_start(self._label(read_os_info(), "orion-sysinfo"), False, False, 4)
             hero.pack_start(col, True, True, 0)
 
-            web_btn = Gtk.Button(label="Open Orion Web Page")
+            web_btn = Gtk.Button(label="Open RUET ORION Web Page")
             web_btn.get_style_context().add_class("orion-secondary-btn")
             web_btn.set_valign(Gtk.Align.CENTER)
             web_btn.connect("clicked", lambda *_: launch_detached(["xdg-open", STARTPAGE_URL]))
@@ -728,7 +728,7 @@ def cmd_welcome(args):
         def _footer(self):
             footer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
             footer.get_style_context().add_class("orion-footer")
-            chk = Gtk.CheckButton(label="Show Linux Orion starting window on login")
+            chk = Gtk.CheckButton(label="Show RUET ORION starting window on login")
             chk.set_active(bool(load_cfg().get("show_on_startup", True)))
             chk.connect("toggled", lambda w: save_cfg({**load_cfg(), "show_on_startup": bool(w.get_active())}))
             footer.pack_start(chk, False, False, 0)
@@ -743,7 +743,7 @@ def cmd_welcome(args):
         def __init__(self):
             super().__init__(application_id="org.ruetcse.LinuxOrion.Welcome")
             GLib.set_prgname("orion-welcome")
-            GLib.set_application_name("Linux Orion")
+            GLib.set_application_name("RUET ORION")
 
         def do_activate(self):
             win = self.props.active_window or WelcomeWindow(self)

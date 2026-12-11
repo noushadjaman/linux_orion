@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# build.sh - Unified Linux Orion ISO Remastering Orchestrator (Host + WSL2)
+# build.sh - Unified RUET ORION ISO Remastering Orchestrator (Host + WSL2)
 # Usage: sudo ./build.sh
 set -euo pipefail
 
 # ==============================================================================
 # 1. Distribution & Build Configuration (override via environment if desired)
 # ==============================================================================
-MYOS_NAME="${MYOS_NAME:-Linux Orion}"
+MYOS_NAME="${MYOS_NAME:-RUET ORION}"
 MYOS_VERSION="${MYOS_VERSION:-1.0}"
 UBUNTU_BASE_URL="${UBUNTU_BASE_URL:-https://releases.ubuntu.com/24.04}"
 ISO_NAME="${ISO_NAME:-ubuntu-24.04.4-desktop-amd64.iso}"

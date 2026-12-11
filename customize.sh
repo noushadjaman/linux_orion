@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# customize.sh - Unified Linux Orion Chroot Provisioner, Security & Branding Setup
+# customize.sh - Unified RUET ORION Chroot Provisioner, Security & Branding Setup
 # Executed inside the chroot rootfs by build.sh.
 set -euo pipefail
 
 STAGE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ASSETS="$STAGE/assets"
-MYOS_NAME="${MYOS_NAME:-Linux Orion}"
+MYOS_NAME="${MYOS_NAME:-RUET ORION}"
 MYOS_VERSION="${MYOS_VERSION:-1.0}"
 LAB_PASSCODE="${LAB_PASSCODE:-orion-lab-2026}"
 
@@ -156,7 +156,7 @@ except Exception:
 # 2. Orion App Runtime, Browser Start Page & Shell Helpers
 # ==============================================================================
 install_orion_runtime() {
-  echo "==> [2/4] Installing Linux Orion runtime, start page & shell helpers..."
+  echo "==> [2/4] Installing RUET ORION runtime, start page & shell helpers..."
   install -d -m 0755 /usr/local/bin
   install -m 0755 "$STAGE/orion-app.py" /usr/local/bin/orion
 
@@ -202,13 +202,13 @@ EOF
 
   emit_file 0644 /etc/motd << 'EOF'
 
-   ___          _                 ____        _
-  / _ \  _ __  (_)  ___   _ __   / __ \ _____(_)___   _ __
- | | | || '__| | | / _ \ | '_ \ | |  | | '__/ |/ _ \ | '_ \
- | |_| || |    | || (_) || | | || |__| | |  | | (_) || | | |
-  \___/ |_|    |_| \___/ |_| |_| \____/|_|  |_|\___/ |_| |_|
+  ____  _   _ _____ _____    ___  ____  ___ ___  _   _
+ |  _ \| | | | ____|_   _|  / _ \|  _ \|_ _/ _ \| \ | |
+ | |_) | | | |  _|   | |   | | | | |_) || | | | |  \| |
+ |  _ <| |_| | |___  | |   | |_| |  _ < | | |_| | |\  |
+ |_| \_\\___/|_____| |_|    \___/|_| \_\___\___/|_| \_|
 
- Welcome to Linux Orion! (RUET CSE Engineering Edition)
+ Welcome to RUET ORION! (RUET CSE Engineering Edition)
 EOF
 
   emit_file 0644 /etc/profile.d/orion-engineering.sh << 'EOF'
@@ -290,7 +290,7 @@ EOF
 
   emit_file 0644 /etc/systemd/system/orion-netlock.service << 'EOF'
 [Unit]
-Description=Linux Orion Lab Flight Mode & Network Lock
+Description=RUET ORION Lab Flight Mode & Network Lock
 After=NetworkManager.service nftables.service
 Wants=NetworkManager.service
 
@@ -409,8 +409,9 @@ EOF
 # 4. Circular Logo Deployment, Wallpapers, Launchers, GSettings & OS Identity
 # ==============================================================================
 install_branding_and_desktop() {
-  echo "==> [4/4] Applying circular logo branding, wallpapers, launchers & schemas..."
+  echo "==> [4/4] Applying RUET circular logo branding, wallpapers, launchers & schemas..."
   install -d -m 0755 /usr/share/backgrounds/linux-orion /usr/share/pixmaps /usr/share/plymouth/themes/spinner
+  install -m 0644 "$ASSETS/defaultwallpaper.jpeg" /usr/share/backgrounds/linux-orion/defaultwallpaper.jpeg
   install -m 0644 "$ASSETS/ruet-cse-orion.jpg" /usr/share/backgrounds/linux-orion/ruet-cse-orion.jpg
   install -m 0644 "$ASSETS/orion-engineering.jpg" /usr/share/backgrounds/linux-orion/orion-engineering.jpg
 
@@ -485,7 +486,15 @@ PY
 <!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
 <wallpapers>
   <wallpaper deleted="false">
-    <name>Linux Orion — RUET CSE</name>
+    <name>RUET ORION — Campus Gate (Default)</name>
+    <filename>/usr/share/backgrounds/linux-orion/defaultwallpaper.jpeg</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#e2e8f0</pcolor>
+    <scolor>#0e2a47</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>RUET ORION — RUET CSE</name>
     <filename>/usr/share/backgrounds/linux-orion/ruet-cse-orion.jpg</filename>
     <options>zoom</options>
     <shade_type>solid</shade_type>
@@ -493,7 +502,7 @@ PY
     <scolor>#0e2a47</scolor>
   </wallpaper>
   <wallpaper deleted="false">
-    <name>Linux Orion — Engineering Dark</name>
+    <name>RUET ORION — Engineering Dark</name>
     <filename>/usr/share/backgrounds/linux-orion/orion-engineering.jpg</filename>
     <options>zoom</options>
     <shade_type>solid</shade_type>
@@ -506,15 +515,15 @@ EOF
   # Desktop entries & Autostart starting window
   emit_file 0644 /usr/share/applications/orion-welcome.desktop << 'EOF'
 [Desktop Entry]
-Name=Linux Orion
+Name=RUET ORION
 GenericName=Starting Window & Engineering Hub
-Comment=My Orion starting page, quick app launcher, and engineering controls
+Comment=RUET ORION starting page, quick app launcher, and engineering controls
 Exec=/usr/local/bin/orion-welcome
 Icon=linux-orion
 Terminal=false
 Type=Application
 Categories=System;Utility;Engineering;Development;
-Keywords=orion;welcome;start;ruet;cse;engineering;
+Keywords=ruet;orion;welcome;start;cse;engineering;
 StartupNotify=true
 StartupWMClass=orion-welcome
 EOF
@@ -522,8 +531,8 @@ EOF
   emit_file 0644 /etc/xdg/autostart/orion-welcome.desktop << 'EOF'
 [Desktop Entry]
 Type=Application
-Name=Linux Orion Starting Window
-Comment=Launch the Linux Orion starting page on desktop login
+Name=RUET ORION Starting Window
+Comment=Launch the RUET ORION starting page on desktop login
 Exec=/usr/local/bin/orion-welcome --autostart
 Icon=linux-orion
 Terminal=false
@@ -610,27 +619,27 @@ EOF
   # GNOME GSettings & GDM3 Greeter Defaults (including :ubuntu session overrides)
   emit_file 0644 /usr/share/glib-2.0/schemas/99_linux_orion.gschema.override << 'EOF'
 [org.gnome.desktop.background]
-picture-uri='file:///usr/share/backgrounds/linux-orion/ruet-cse-orion.jpg'
-picture-uri-dark='file:///usr/share/backgrounds/linux-orion/ruet-cse-orion.jpg'
+picture-uri='file:///usr/share/backgrounds/linux-orion/defaultwallpaper.jpeg'
+picture-uri-dark='file:///usr/share/backgrounds/linux-orion/defaultwallpaper.jpeg'
 picture-options='zoom'
 
 [org.gnome.desktop.background:ubuntu]
-picture-uri='file:///usr/share/backgrounds/linux-orion/ruet-cse-orion.jpg'
-picture-uri-dark='file:///usr/share/backgrounds/linux-orion/ruet-cse-orion.jpg'
+picture-uri='file:///usr/share/backgrounds/linux-orion/defaultwallpaper.jpeg'
+picture-uri-dark='file:///usr/share/backgrounds/linux-orion/defaultwallpaper.jpeg'
 picture-options='zoom'
 show-desktop-icons=true
 
 [org.gnome.desktop.background:GNOME-Greeter]
-picture-uri='file:///usr/share/backgrounds/linux-orion/ruet-cse-orion.jpg'
-picture-uri-dark='file:///usr/share/backgrounds/linux-orion/ruet-cse-orion.jpg'
+picture-uri='file:///usr/share/backgrounds/linux-orion/defaultwallpaper.jpeg'
+picture-uri-dark='file:///usr/share/backgrounds/linux-orion/defaultwallpaper.jpeg'
 picture-options='zoom'
 show-desktop-icons=false
 
 [org.gnome.desktop.screensaver]
-picture-uri='file:///usr/share/backgrounds/linux-orion/ruet-cse-orion.jpg'
+picture-uri='file:///usr/share/backgrounds/linux-orion/defaultwallpaper.jpeg'
 
 [org.gnome.desktop.screensaver:ubuntu]
-picture-uri='file:///usr/share/backgrounds/linux-orion/ruet-cse-orion.jpg'
+picture-uri='file:///usr/share/backgrounds/linux-orion/defaultwallpaper.jpeg'
 
 [org.gnome.desktop.interface]
 color-scheme='prefer-dark'

@@ -1,6 +1,6 @@
-# Linux Orion — Live ISO Remastering Toolkit
+# RUET ORION — Live ISO Remastering Toolkit
 
-**Linux Orion** (RUET CSE Engineering Edition) remasters an official Ubuntu 24.04 Desktop ISO into a pre-configured engineering workstation with custom circular Orion branding, a GTK3 starting window, offline browser starting page, embedded hardware rules, and passcode-locked Lab Flight Mode.
+**RUET ORION** (RUET CSE Engineering Edition) remasters an official Ubuntu 24.04 Desktop ISO into a pre-configured engineering workstation featuring the official circular RUET emblem, custom RUET ORION campus gate wallpaper, a GTK3 starting window, offline browser starting page, embedded hardware rules, and passcode-locked Lab Flight Mode.
 
 ---
 
@@ -48,6 +48,6 @@ sudo MYOS_VERSION="1.1" SQUASHFS_COMP="xz" LAB_PASSCODE="my-lab-pass" ./build.sh
 
 - **Pre-Installed Engineering Tools**: Google Chrome (`google-chrome-stable`), Document Viewer PDF reader (`evince`), VS Code (`code`), Logisim Evolution, KiCad, EMU8086 / Keil uVision 5 (Wine + DOSBox), `gcc`/`g++`/`gdb`/`valgrind`, `nasm`/`yasm`, STM32 ARM (`gcc-arm-none-eabi`, `openocd`, `stlink-tools`, `49-stlink.rules`), `pulseview`/`sigrok-cli`, GNU Octave, `qalculate-gtk`/`qalc`, and Python scientific libraries.
 - **Passcode-Locked Lab Flight Mode**:
-  - Click **Lab Flight Mode** on the Ubuntu Dock or inside the **Linux Orion** starting window (or press `Ctrl+Alt+F`) to lock Wi-Fi, Bluetooth, and non-loopback network traffic (`rfkill` + `nmcli` + Polkit + `nftables`).
+  - Click **Lab Flight Mode** on the Ubuntu Dock or inside the **RUET ORION** starting window (or press `Ctrl+Alt+F`) to lock Wi-Fi, Bluetooth, and non-loopback network traffic (`rfkill` + `nmcli` + Polkit + `nftables`).
   - Clicking it again opens a GTK3 **Supervisor Unlock** dialog; default passcode is **`orion-lab-2026`** (hashed into `/etc/orion-lab/passcode.hash`).
   - Teachers/admins can update the passcode per lab anytime with `sudo orion-lab-passwd` (students should use a standard non-`sudo` account in lab environments).
